@@ -2,7 +2,7 @@
 
 ## Milestone 1: Plan
 
-Path: [A]
+Path: [B]
 
 ### Enhancement: [Laurent Moua]
 
@@ -54,3 +54,16 @@ A message appears when no posts match
 Tools: [names, or "none"]
 What I used them for: [two or three items, such as "explained a 401 error" or "drafted the Comment model"]
 How I checked the result: [what you tested or changed before keeping it]
+
+## Milestone 2: Progress
+
+Haven't started, working on other classes projects. Plan to start on this project this week.
+
+## Final: Test Results
+
+- [check 1] - [pass or fail]
+- [check 2] - [pass or fail]
+
+Known issues: [anything that still does not work, or "none"]
+
+## AI Usage
