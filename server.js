@@ -234,12 +234,18 @@ app.get('/api/posts', async (req, res) => {
           ],
         }
       : {};
-
+    const requestedPage = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
+    const limit = Math.min(50, Math.max(1, Number.parseInt(req.query.limit, 10) || 5));
+    const totalPosts = await Post.countDocuments(filter);
+    const totalPages = Math.max(1, Math.ceil(totalPosts / limit));
+    const currentPage = Math.min(requestedPage, totalPages);
     const posts = await Post.find(filter)
       .populate('user', 'name')
-      .sort({ createDate: -1 });
+      .sort({ createDate: -1 })
+      .skip((currentPage - 1) * limit)
+      .limit(limit);
 
-    res.json(posts);
+    res.json({ posts, currentPage, totalPages, totalPosts });
   } catch (error) {
     console.error(error.message);
     res.status(500).send('Server error');
