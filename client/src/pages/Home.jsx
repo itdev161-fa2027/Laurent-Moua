@@ -49,7 +49,15 @@ const Home = () => {
           setTotalPosts(data.totalPosts);
           setError(null);
           if (data.currentPage !== currentPage) {
-            changePage(data.currentPage);
+            setSearchParams((params) => {
+              const nextParams = new URLSearchParams(params);
+              if (data.currentPage <= 1) {
+                nextParams.delete('page');
+              } else {
+                nextParams.set('page', String(data.currentPage));
+              }
+              return nextParams;
+            }, { replace: true });
           }
         }
       } catch (err) {
@@ -66,7 +74,7 @@ const Home = () => {
       cancelled = true;
       clearTimeout(timeoutId);
     };
-  }, [search, currentPage]);
+  }, [search, currentPage, setSearchParams]);
 
   return (
     <div className="container">
@@ -117,7 +125,7 @@ const Home = () => {
         )}
       </div>
 
-      {!loading && !error && totalPosts > 0 && (
+      {!error && totalPosts > 0 && (
         <Pagination
           currentPage={currentPage}
           totalPages={totalPages}
