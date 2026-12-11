@@ -225,7 +225,7 @@ app.listen(3000, () => console.log(`Express server running on port 3000`));
 app.get('/api/posts', async (req, res) => {
   try {
     const search = (req.query.search || '').trim();
-    const escapedSearch = search.replace(/[.*+?^${}()|[\\]\\\\]/g, (character) => `\\\\${character}`);
+    const escapedSearch = search.split('').map((character) => '.*+?^${}()|[]\\'.includes(character) ? '\\' + character : character).join('');
     const filter = search
       ? {
           $or: [
