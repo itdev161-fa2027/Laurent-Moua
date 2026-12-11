@@ -55,10 +55,12 @@ export const loginUser = async (email, password) => {
   }
 };
 
-// Get all posts
-export const getPosts = async () => {
+// Get posts, optionally filtered by a search term
+export const getPosts = async (search = '') => {
   try {
-    const response = await api.get('/posts');
+    const response = await api.get('/posts', {
+      params: search ? { search } : {},
+    });
     return response.data;
   } catch (error) {
     console.error('Error fetching posts:', error);
