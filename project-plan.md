@@ -61,21 +61,39 @@ A page number past the last page is handled
 [what you are unsure about, and how you will find out]
 NONE
 
-## AI Usage
-
-Tools: Chat GPT
-What I used them for: [two or three items, such as "explained a 401 error" or "drafted the Comment model"]
-How I checked the result: I tested the updates on local to make sure new features worked correctly.
-
 ## Milestone 2: Progress
 
 Haven't started, working on other classes projects. Plan to start on this project this week.
 
 ## Final: Test Results
 
-- [check 1] - [pass
+- [check 1] - [pass]
 - [check 2] - [pass]
 
 Known issues: [none]
 
 ## AI Usage
+
+## Final Project Enhancement
+
+### Enhancements Implemented
+
+- Pagination
+- Search
+
+### Video Demonstration
+
+[link to your video]
+
+### Features Added
+
+- Show the posts on the home page a page at a time, such as 5 posts per page, with Previous, Next, and page number controls.
+- Add a search box that finds posts by title or body, with results that update as the user types.
+
+### Setup Instructions
+
+1. Install the back-end dependencies in the project root: `npm install`
+2. Install the front-end dependencies: `cd client`, then `npm install`
+3. Create a `.env` file in the project root with `MONGO_URI`, `JWT_SECRET`, and [any variables your enhancements add]
+4. Start the back end in the project root: `npm run server`
+5. Start the front end in a second terminal: `cd client`, then `npm run dev`
