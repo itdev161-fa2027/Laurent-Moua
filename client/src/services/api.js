@@ -56,10 +56,10 @@ export const loginUser = async (email, password) => {
 };
 
 // Get posts, optionally filtered by a search term
-export const getPosts = async (search = '') => {
+export const getPosts = async (search = '', page = 1, limit = 5) => {
   try {
     const response = await api.get('/posts', {
-      params: search ? { search } : {},
+      params: { search, page, limit },
     });
     return response.data;
   } catch (error) {
