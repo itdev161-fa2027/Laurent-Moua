@@ -35,10 +35,21 @@ Searching for . shows only posts that contain a period
 The clear button shows every post again
 A message appears when no posts match
 
-- [check 1]
-- [check 2]
-- [check 3]
-- [check 4]
+Results update after the user stops typing
+Search matches post titles
+Search matches post bodies
+Search is case-insensitive
+Searching for \* does not cause an error
+Searching for . shows only posts that contain a period
+The clear button shows every post again
+A message appears when no posts match
+
+The home page shows the right number of posts per page
+Next and Previous move between pages
+Each page number opens its page
+Previous is disabled on the first page, and Next is disabled on the last
+The total number of pages is correct after a post is created or deleted
+A page number past the last page is handled
 
 ### Task List
 
@@ -48,12 +59,13 @@ A message appears when no posts match
 ### Questions or Risks
 
 [what you are unsure about, and how you will find out]
+NONE
 
 ## AI Usage
 
-Tools: [names, or "none"]
+Tools: Chat GPT
 What I used them for: [two or three items, such as "explained a 401 error" or "drafted the Comment model"]
-How I checked the result: [what you tested or changed before keeping it]
+How I checked the result: I tested the updates on local to make sure new features worked correctly.
 
 ## Milestone 2: Progress
 
@@ -61,9 +73,9 @@ Haven't started, working on other classes projects. Plan to start on this projec
 
 ## Final: Test Results
 
-- [check 1] - [pass or fail]
-- [check 2] - [pass or fail]
+- [check 1] - [pass
+- [check 2] - [pass]
 
-Known issues: [anything that still does not work, or "none"]
+Known issues: [none]
 
 ## AI Usage
