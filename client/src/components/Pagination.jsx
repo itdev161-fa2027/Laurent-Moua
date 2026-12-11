@@ -13,7 +13,6 @@ const Pagination = ({ currentPage, totalPages, onPageChange }) => {
       >
         Previous
       </button>
-
       <div className="pagination-pages">
         {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
           <button
