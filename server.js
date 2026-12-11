@@ -225,33 +225,12 @@ app.listen(3000, () => console.log(`Express server running on port 3000`));
 app.get('/api/posts', async (req, res) => {
   try {
     const search = (req.query.search || '').trim();
+    const escapedSearch = search.replace(/[.*+?^${}()|[\\]\\\\]/g, (character) => `\\\\${character}`);
     const filter = search
       ? {
           $or: [
-            { title: { $regex: search.replace(/[.*+?^${}()|[\]\\]/g, '\\app.get('/api/posts', async (req, res) => {
-  try {
-    const posts = await Post.find()
-      .populate('user', 'name')
-      .sort({ createDate: -1 });
-
-    res.json(posts);
-  } catch (error) {
-    console.error(error.message);
-    res.status(500).send('Server error');
-  }
-});'), $options: 'i' } },
-            { body: { $regex: search.replace(/[.*+?^${}()|[\]\\]/g, '\\app.get('/api/posts', async (req, res) => {
-  try {
-    const posts = await Post.find()
-      .populate('user', 'name')
-      .sort({ createDate: -1 });
-
-    res.json(posts);
-  } catch (error) {
-    console.error(error.message);
-    res.status(500).send('Server error');
-  }
-});'), $options: 'i' } },
+            { title: { $regex: escapedSearch, $options: 'i' } },
+            { body: { $regex: escapedSearch, $options: 'i' } },
           ],
         }
       : {};
@@ -266,7 +245,6 @@ app.get('/api/posts', async (req, res) => {
     res.status(500).send('Server error');
   }
 });
-
 /**
  * @route   GET api/posts/:id
  * @desc    Get single post
